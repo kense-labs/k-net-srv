@@ -1,4 +1,4 @@
-namespace core;
+namespace net_srv_core;
 import std;
 
 fn parse_uint_slice(s: const u8[:], start: i64, end: i64) -> i64 {

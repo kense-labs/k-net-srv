@@ -1,6 +1,6 @@
 namespace net_srv;
 import std;
-import .internal.core;
+import .internal.net_srv_core;
 
 struct SrvChoice {
     ok:           bool = false,
@@ -41,7 +41,7 @@ fn choose_service(records: const u8[:], seed: i64, target_out: u8[>..]&) -> SrvC
                 var port: i64 = 0;
                 var ts:   i64 = 0;
                 var te:   i64 = 0;
-                if !core::parse_srv_line(records[start..i], pr, wt, port, ts, te) {
+                if !net_srv_core::parse_srv_line(records[start..i], pr, wt, port, ts, te) {
                     return SrvChoice { ok: false, rc: 2, .. };
                 }
                 if pr > 65535 || wt > 65535 || port < 1 || port > 65535 {
