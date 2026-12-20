@@ -1,6 +1,6 @@
 # k-net-srv
 
-K0413 · 服务记录选择 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0413 · 服务记录选择 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 2782 SRV 记录解析、最低优先级过滤及确定性权重选择，拒绝非法端口与根点目标 "."。
 
@@ -11,7 +11,7 @@ RFC 2782 SRV 记录解析、最低优先级过滤及确定性权重选择，拒�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import net_srv;`：
 
 ```sh
-k add kense-labs/k-net-srv --version "^0.1.0"
+k add kense-labs/k-net-srv --version "^0.1.1"
 k lock
 k audit
 ```
