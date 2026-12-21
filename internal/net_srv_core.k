@@ -1,7 +1,12 @@
 namespace net_srv_core;
 import std;
 
-fn parse_uint_slice(s: const u8[:], start: i64, end: i64) -> i64 {
+inline fn _k_sub(b: const u8[:], a: i64, c: i64) -> const u8[:] {
+    let lo = if a < 0 { 0 } else if a > b.len { b.len } else { a };
+    let hi = if c < lo { lo } else if c > b.len { b.len } else { c };
+    return b[lo..hi];
+}
+inline fn parse_uint_slice(s: const u8[:], start: i64, end: i64) -> i64 {
     if start >= end { return -1; }
     var v: i64 = 0;
     for i in start..end {
@@ -14,7 +19,7 @@ fn parse_uint_slice(s: const u8[:], start: i64, end: i64) -> i64 {
 }
 
 // Parse one line "prio weight port target" into fields; returns target start/end via out params.
-fn parse_srv_line(
+inline fn parse_srv_line(
     line:    const u8[:],
     prio:    i64&,
     weight:  i64&,

@@ -12,7 +12,7 @@ struct SrvChoice {
     candidates:   i64  = 0,
 }
 
-fn srv_diagnostic(rc: i64) -> const u8[:] {
+inline fn srv_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_records"; }
     if rc == 2 { return "malformed_srv_record"; }
@@ -47,7 +47,7 @@ fn choose_service(records: const u8[:], seed: i64, target_out: u8[>..]&) -> SrvC
                 if pr > 65535 || wt > 65535 || port < 1 || port > 65535 {
                     return SrvChoice { ok: false, rc: 3, .. };
                 }
-                let tgt = records[start + ts..start + te];
+                let tgt = net_srv_core::_k_sub(records[..], start + ts, start + te);
                 if tgt.len == 1 && tgt[0] == 46 {
                     return SrvChoice { ok: false, rc: 4, .. };
                 }
@@ -70,13 +70,13 @@ fn choose_service(records: const u8[:], seed: i64, target_out: u8[>..]&) -> SrvC
 
     var min_p: i64 = prios[0];
     for i in 1..count {
-        if prios[i] < min_p { min_p = prios[i]; }
+        if prios[(i) & 15] < min_p { min_p = prios[(i) & 15]; }
     }
     var total_w:   i64 = 0;
     var tier_cnt:  i64 = 0;
     var first_idx: i64 = -1;
     for i in count {
-        if prios[i] == min_p {
+        if prios[(i) & 15] == min_p {
             if first_idx < 0 { first_idx = i; }
             total_w += weights[i];
             tier_cnt += 1;
@@ -89,7 +89,7 @@ fn choose_service(records: const u8[:], seed: i64, target_out: u8[>..]&) -> SrvC
         if norm_seed < 0 { norm_seed += total_w; }
         var acc: i64 = 0;
         for i in count {
-            if prios[i] == min_p && weights[i] > 0 {
+            if prios[(i) & 15] == min_p && weights[(i) & 15] > 0 {
                 acc += weights[i];
                 if norm_seed < acc {
                     pick = i;
@@ -100,7 +100,7 @@ fn choose_service(records: const u8[:], seed: i64, target_out: u8[>..]&) -> SrvC
     }
 
     target_out.clear();
-    target_out.append(records[t_starts[pick]..t_ends[pick]]);
+    target_out.append(net_srv_core::_k_sub(records, t_starts[(pick) & 15], t_ends[(pick) & 15]));
     return SrvChoice {
         ok:           true,
         rc:           0,
